@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attar Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<style>
+  :root{
+    --bg:#F2F3F9;
+    --surface:#FFFFFF;
+    --surface-2:#F7F7FC;
+    --primary:#6D5DFC;
+    --primary-2:#4F46E5;
+    --primary-soft:#EEECFF;
+    --primary-soft-text:#5B4FE0;
+    --text:#171923;
+    --text-muted:#6B7280;
+    --text-faint:#9CA3AF;
+    --border:#E8E9F2;
+    --present:#15803D;
+    --present-bg:#DCFCE7;
+    --half:#B45309;
+    --half-bg:#FEF3C7;
+    --absent:#DC2626;
+    --absent-bg:#FEE2E2;
+    --whatsapp:#25D366;
+    --whatsapp-dark:#1DA851;
+    --radius-lg:22px;
+    --radius-md:14px;
+    --radius-sm:10px;
+    --radius-pill:999px;
+    --shadow-sm:0 1px 3px rgba(23,25,35,0.06);
+    --shadow-md:0 10px 28px rgba(23,25,35,0.08);
+    --shadow-lg:0 18px 44px rgba(23,25,35,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:980px;margin:0 auto;padding:0 20px 70px;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes popIn{
+    from{opacity:0; transform:scale(0.97);}
+    to{opacity:1; transform:scale(1);}
+  }
+
+  /* HEADER */
+  header.top{
+    background:linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+    color:#fff;
+    padding:30px 20px 22px;
+    margin:0 -20px 0;
+    position:relative;
+    overflow:hidden;
+    border-radius:0 0 32px 32px;
+    box-shadow:var(--shadow-lg);
+  }
+  header.top::before{
+    content:"";
+    position:absolute;
+    top:-90px; right:-70px;
+    width:260px; height:260px;
+    background:rgba(255,255,255,0.10);
+    border-radius:50%;
+  }
+  header.top::after{
+    content:"";
+    position:absolute;
+    bottom:-110px; left:-40px;
+    width:220px; height:220px;
+    background:rgba(255,255,255,0.07);
+    border-radius:50%;
+  }
+  .top-inner{max-width:980px;margin:0 auto;position:relative;z-index:1;}
+  .wordmark{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;
+    font-size:26px;
+    letter-spacing:-0.3px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .wordmark .badge-icon{
+    width:34px;height:34px;
+    background:rgba(255,255,255,0.18);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+  }
+  .wordmark .sub{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:500;
+    color:rgba(255,255,255,0.72);
+    letter-spacing:0.2px;
+    margin-left:2px;
+  }
+  .site-name-row{display:flex;align-items:center;gap:8px;margin-top:12px;}
+  .site-name-row span{font-size:12px;color:rgba(255,255,255,0.65);font-weight:500;}
+  .site-name-row input{
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:var(--radius-pill);
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    padding:6px 14px;
+    width:240px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .site-name-row input::placeholder{color:rgba(255,255,255,0.55);}
+  .site-name-row input:focus{outline:none;background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.4);}
+
+  nav.tabs{
+    display:inline-flex;
+    gap:2px;
+    margin-top:20px;
+    background:rgba(255,255,255,0.14);
+    padding:4px;
+    border-radius:var(--radius-pill);
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    background:transparent;
+    border:none;
+    color:rgba(255,255,255,0.75);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    padding:9px 18px;
+    cursor:pointer;
+    border-radius:var(--radius-pill);
+    white-space:nowrap;
+    flex-shrink:0;
+    transition:background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  nav.tabs button:hover{color:#fff;}
+  nav.tabs button.active{background:#fff;color:var(--primary-2);box-shadow:var(--shadow-sm);}
+
+  main{padding-top:24px;}
+
+  /* CARD */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:26px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-md);
+    animation:fadeUp .35s ease both;
+  }
+  .card h2{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    letter-spacing:-0.1px;
+    margin:0 0 18px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  /* LOG TOOLBAR */
+  .log-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:20px;
+  }
+  .date-control{display:flex;align-items:center;gap:8px;}
+  .date-control label{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    color:var(--text-faint);
+    margin-right:2px;
+  }
+  input[type=date]{
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    background:var(--surface-2);
+    color:var(--text);
+  }
+  input[type=date]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+  .date-nav-btn{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    width:34px;height:34px;
+    cursor:pointer;
+    font-size:16px;
+    color:var(--primary-2);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .date-nav-btn:hover{background:var(--primary-soft);}
+  .date-nav-btn:active{transform:scale(0.94);}
+
+  /* STAT ROW */
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+  }
+  .stat-card{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:14px 16px;
+    border-left:4px solid var(--primary);
+  }
+  .stat-card.present-stat{border-left-color:var(--present);}
+  .stat-card.advance-stat{border-left-color:var(--primary-2);}
+  .stat-card .stat-label{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--text-faint);
+    margin-bottom:4px;
+  }
+  .stat-card .stat-value{
+    font-family:'JetBrains Mono',monospace;
+    font-size:18px;
+    font-weight:700;
+    color:var(--text);
+  }
+  .stat-card.present-stat .stat-value{color:var(--present);}
+  .stat-card.advance-stat .stat-value{color:var(--primary-2);}
+
+  /* WORKER ROWS */
+  #rowsContainer{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+  .worker-row{
+    display:grid;
+    grid-template-columns: 1.4fr 1.8fr 0.7fr 0.8fr 0.8fr 0.9fr;
+    gap:10px;
+    align-items:center;
+    padding:14px 16px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    transition:box-shadow .15s ease, border-color .15s ease;
+  }
+  .worker-row:hover{box-shadow:var(--shadow-sm);border-color:#DADCEE;}
+  .worker-row .name{font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;}
+  .worker-row .role{
+    font-size:11.5px;
+    color:var(--text-muted);
+    display:block;
+    margin-top:2px;
+    font-weight:500;
+  }
+  .status-group{display:flex;gap:5px;background:var(--surface);border-radius:var(--radius-pill);padding:3px;border:1px solid var(--border);}
+  .status-btn{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:7px 4px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:11px;
+    cursor:pointer;
+    border-radius:var(--radius-pill);
+    color:var(--text-faint);
+    transition:background .15s ease, color .15s ease;
+  }
+  .status-btn:hover{color:var(--text-muted);}
+  .status-btn.present.active{background:var(--present-bg);color:var(--present);}
+  .status-btn.half.active{background:var(--half-bg);color:var(--half);}
+  .status-btn.absent.active{background:var(--absent-bg);color:var(--absent);}
+  .field-mini{width:100%;}
+  .field-mini label{
+    display:block;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:9.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    letter-spacing:0.4px;
+    margin-bottom:4px;
+  }
+  .field-mini input{
+    width:100%;
+    padding:7px 9px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    background:var(--surface);
+    color:var(--text);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field-mini input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+  .field-mini input.advance-input{color:var(--primary-2);font-weight:700;}
+  .row-total{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    text-align:right;
+    font-size:14.5px;
+    color:var(--primary-2);
+  }
+  .row-total .lbl{display:block;font-size:9px;color:var(--text-faint);font-weight:500;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.4px;}
+
+  .advance-summary{
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-top:4px;
+  }
+  .advance-summary b{color:var(--primary-2);}
+
+  .log-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .grand-total{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;color:var(--text-muted);}
+  .grand-total b{font-family:'JetBrains Mono',monospace;font-size:21px;color:var(--primary-2);font-weight:700;margin-left:4px;}
+  .btn-group{display:flex;gap:10px;flex-wrap:wrap;}
+
+  button.primary, button.secondary, button.whatsapp{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    padding:11px 20px;
+    border-radius:var(--radius-pill);
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  button.primary{background:linear-gradient(135deg, var(--primary), var(--primary-2));color:#fff;box-shadow:var(--shadow-sm);}
+  button.primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);}
+  button.secondary{background:var(--surface);border-color:var(--border);color:var(--primary-2);}
+  button.secondary:hover{background:var(--primary-soft);border-color:var(--primary-soft);}
+  button.whatsapp{background:var(--whatsapp);color:#fff;}
+  button.whatsapp:hover{background:var(--whatsapp-dark);transform:translateY(-1px);}
+  button:disabled{opacity:0.5;cursor:not-allowed;}
+  button:active{transform:translateY(0) scale(0.98);}
+
+  /* WORKERS TAB */
+  .worker-form{
+    display:grid;
+    grid-template-columns: 1.6fr 1.2fr 1fr auto;
+    gap:12px;
+    margin-bottom:6px;
+    align-items:end;
+  }
+  .worker-form .field label{
+    display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:600;text-transform:uppercase;color:var(--text-faint);letter-spacing:0.4px;margin-bottom:5px;
+  }
+  .worker-form .field input{
+    width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'Inter',sans-serif;font-size:14px;background:var(--surface-2);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .worker-form .field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);background:var(--surface);}
+  .worker-list-row{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 0.9fr 1.1fr auto;
+    gap:12px;
+    align-items:center;
+    padding:14px 16px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    margin-bottom:10px;
+    transition:box-shadow .15s ease;
+  }
+  .worker-list-row:hover{box-shadow:var(--shadow-sm);}
+  .worker-list-row .wage{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--primary-2);}
+  .advance-cell{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-faint);}
+  .advance-cell .advance-total{display:block;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--primary-2);margin-top:2px;}
+  .remove-link{
+    background:var(--absent-bg);border:none;color:var(--absent);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:11px;cursor:pointer;padding:7px 12px;border-radius:var(--radius-pill);transition:background .15s ease;
+  }
+  .remove-link:hover{background:#FECACA;}
+  .edit-link{
+    background:var(--primary-soft);border:none;color:var(--primary-soft-text);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:11px;cursor:pointer;padding:7px 12px;border-radius:var(--radius-pill);transition:background .15s ease;
+  }
+  .edit-link:hover{background:#E0DCFF;}
+  .edit-note{
+    margin-top:14px;
+    padding:10px 14px;
+    background:var(--half-bg);
+    color:var(--half);
+    font-size:12px;
+    font-weight:500;
+    border-radius:var(--radius-sm);
+  }
+
+  /* HISTORY TAB */
+  .history-row{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 0.9fr auto;
+    gap:14px;
+    align-items:center;
+    padding:16px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    margin-bottom:10px;
+    cursor:pointer;
+    transition:box-shadow .15s ease, transform .1s ease;
+  }
+  .history-row:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px);border-color:#DADCEE;}
+  .history-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .history-date{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--text);font-size:14.5px;}
+  .history-date .weekday{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:11px;color:var(--text-faint);margin-top:1px;}
+  .history-meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-muted);}
+  .history-total{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14.5px;color:var(--primary-2);text-align:right;}
+  .history-actions button{
+    background:var(--surface);border:1px solid var(--border);color:var(--primary-2);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:11px;padding:7px 12px;border-radius:var(--radius-pill);cursor:pointer;transition:background .15s ease, color .15s ease;
+  }
+  .history-actions button:hover{background:var(--primary-soft);}
+  .history-actions button[data-action="whatsapp"]{color:var(--whatsapp-dark);}
+  .history-actions button[data-action="whatsapp"]:hover{background:#E8FBF0;}
+
+  .empty-state{
+    text-align:center;
+    padding:54px 20px;
+    color:var(--text-muted);
+    font-size:13.5px;
+  }
+  .empty-state .big{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:var(--text);display:block;margin-bottom:8px;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(10px);
+    background:rgba(23,25,35,0.94);
+    backdrop-filter:blur(6px);
+    color:#fff;padding:13px 24px;border-radius:var(--radius-pill);
+    font-family:'Inter',sans-serif;font-weight:500;font-size:13.5px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+    z-index:999;
+    box-shadow:var(--shadow-lg);
+    border-left:3px solid var(--primary);
+    max-width:88vw;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:720px){
+    .app{padding:0 14px 70px;}
+    .worker-row{grid-template-columns:1fr;gap:10px;}
+    .row-total{text-align:left;}
+    .worker-form{grid-template-columns:1fr 1fr;}
+    .worker-list-row{grid-template-columns:1fr 1fr;row-gap:8px;}
+    .history-row{grid-template-columns:1fr 1fr;row-gap:8px;}
+    .history-total{text-align:left;}
+    .stat-row{grid-template-columns:1fr;}
+    .site-name-row input{width:150px;}
+    .card{padding:16px;}
+    /* Prevent iOS Safari from auto-zooming when a field is focused */
+    input, select, textarea{font-size:16px !important;}
+    .status-btn{padding:12px 6px;font-size:12.5px;}
+    button.primary, button.secondary, button.whatsapp{padding:13px 16px;width:100%;}
+    .btn-group{flex-direction:column;width:100%;}
+    .btn-group button{width:100%;}
+    .log-footer{flex-direction:column;align-items:stretch;}
+    .date-nav-btn{width:40px;height:40px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-inner">
+      <div class="wordmark"><span class="badge-icon">🏗️</span>Attar Construction <span class="sub">Site Ledger</span></div>
+      <div class="site-name-row">
+        <span>Site:</span>
+        <input id="siteNameInput" type="text" placeholder="Enter site / project name">
+      </div>
+      <nav class="tabs">
+        <button data-tab="log" class="active">Daily Log</button>
+        <button data-tab="workers">Workers</button>
+        <button data-tab="history">History</button>
+        <button data-tab="reports">Reports</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="view-log"></div>
+    <div id="view-workers" style="display:none;"></div>
+    <div id="view-history" style="display:none;"></div>
+    <div id="view-reports" style="display:none;"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- STATE ----------
+  let workers = [];
+  let currentDate = todayStr();
+  let currentRecord = {}; // {workerId:{status,otHours,extraWage,advance,note}}
+  let siteName = "";
+  let dirty = false;
+  let editingWorkerId = null;
+  let reportMode = 'weekly';
+  let reportWeekValue = '';
+  let reportMonthValue = '';
+
+  const $ = (sel, el) => (el||document).querySelector(sel);
+  const $all = (sel, el) => Array.from((el||document).querySelectorAll(sel));
+
+  function todayStr(){
+    const d = new Date();
+    return d.toISOString().slice(0,10);
+  }
+  function fmtMoney(n){
+    n = Number(n)||0;
+    return "₹" + n.toLocaleString('en-IN', {maximumFractionDigits:0});
+  }
+  function weekday(dateStr){
+    const d = new Date(dateStr+"T00:00:00");
+    return d.toLocaleDateString('en-IN', {weekday:'long'});
+  }
+  function fmtDateLong(dateStr){
+    const d = new Date(dateStr+"T00:00:00");
+    return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+  }
+  function uid(){
+    return (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2));
+  }
+  function currentISOWeekString(){
+    const d = new Date();
+    const target = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNr = (target.getUTCDay()+6)%7;
+    target.setUTCDate(target.getUTCDate()-dayNr+3);
+    const firstThursday = new Date(Date.UTC(target.getUTCFullYear(),0,4));
+    const firstThursdayDayNr = (firstThursday.getUTCDay()+6)%7;
+    firstThursday.setUTCDate(firstThursday.getUTCDate()-firstThursdayDayNr+3);
+    const weekNumber = 1 + Math.round((target-firstThursday)/(7*24*3600*1000));
+    return `${target.getUTCFullYear()}-W${String(weekNumber).padStart(2,'0')}`;
+  }
+  function currentYearMonthString(){
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  }
+  function getISOWeekRange(weekStr){
+    const [yearStr, weekPart] = weekStr.split('-W');
+    const year = Number(yearStr), week = Number(weekPart);
+    const jan4 = new Date(Date.UTC(year,0,4));
+    const jan4Day = (jan4.getUTCDay()||7);
+    const week1Monday = new Date(jan4);
+    week1Monday.setUTCDate(jan4.getUTCDate()-(jan4Day-1));
+    const start = new Date(week1Monday);
+    start.setUTCDate(week1Monday.getUTCDate() + (week-1)*7);
+    const end = new Date(start);
+    end.setUTCDate(start.getUTCDate()+6);
+    return {start: start.toISOString().slice(0,10), end: end.toISOString().slice(0,10)};
+  }
+  function getMonthRange(monthStr){
+    const [y,m] = monthStr.split('-').map(Number);
+    const start = new Date(Date.UTC(y, m-1, 1));
+    const end = new Date(Date.UTC(y, m, 0));
+    return {start: start.toISOString().slice(0,10), end: end.toISOString().slice(0,10)};
+  }
+  function fmtRangeLabel(start,end){
+    return `${fmtDateLong(start)} – ${fmtDateLong(end)}`;
+  }
+  function showToast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 1900);
+  }
+
+  // ---------- STORAGE ----------
+  // Uses the browser's built-in localStorage so data actually saves when this
+  // file is opened directly (double-clicked, or opened on a phone) — not just
+  // inside a Claude.ai preview, where a different storage API is injected.
+  const NS = 'attar_ledger_';
+  const storage = {
+    async get(key){
+      let raw;
+      try{ raw = localStorage.getItem(NS+key); }
+      catch(e){ throw new Error('Storage unavailable'); }
+      if(raw===null) throw new Error('Key not found: '+key);
+      return {key, value:raw};
+    },
+    async set(key, value){
+      localStorage.setItem(NS+key, value);
+      return {key, value};
+    },
+    async delete(key){
+      localStorage.removeItem(NS+key);
+      return {key, deleted:true};
+    },
+    async list(prefix){
+      const keys = [];
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf(NS)===0){
+          const shortKey = k.slice(NS.length);
+          if(!prefix || shortKey.indexOf(prefix)===0) keys.push(shortKey);
+        }
+      }
+      return {keys};
+    }
+  };
+
+  const INITIAL_SITE_NAME = 'Attar Construction';
+  const INITIAL_WORKERS = [
+    {name:'Manu bhai', role:'Worker', wage:1000},
+    {name:'Rukum bhai', role:'Worker', wage:1000},
+    {name:'Vivek bhai', role:'Worker', wage:1000},
+    {name:'Balu bhai', role:'Worker', wage:1000},
+    {name:'Aankit bhai', role:'Worker', wage:900},
+    {name:'Rites bhai', role:'Worker', wage:800},
+    {name:'Jija bhai', role:'Worker', wage:1000},
+    {name:'Pathan Bhiyaa', role:'Worker', wage:1100},
+    {name:'Aanil mama', role:'Worker', wage:1000},
+    {name:'Namdev bhai', role:'Worker', wage:1150},
+    {name:'Ravi Mistri', role:'Mistri', wage:1400},
+    {name:'Chavan Mistri', role:'Mistri', wage:1500},
+    {name:'Pramod Mistri', role:'Mistri', wage:1500},
+    {name:'Pandit Mistri', role:'Mistri', wage:1300},
+    {name:'Sunil mistri', role:'Mistri', wage:1500},
+    {name:'Radhe sham mistri', role:'Mistri', wage:1300},
+    {name:'Bablu mistri', role:'Mistri', wage:1100},
+    {name:'Darmender mistri', role:'Mistri', wage:1000},
+    {name:'Deva mistri', role:'Mistri', wage:0},
+    {name:'Yaseen mistri', role:'Mistri', wage:0},
+    {name:'Lambu bigari', role:'Bigari', wage:850},
+    {name:'Jitendar bigari', role:'Bigari', wage:700},
+    {name:'Umesh bigari', role:'Bigari', wage:700},
+    {name:'Viju bigari', role:'Bigari', wage:700},
+    {name:'Baba bigari', role:'Bigari', wage:700},
+    {name:'Vicky baba bigari', role:'Bigari', wage:700},
+    {name:'Raju bigari', role:'Bigari', wage:700},
+    {name:'Ammer bigari', role:'Bigari', wage:700},
+    {name:'Javed bhai', role:'Worker', wage:800},
+    {name:'Akash bigari', role:'Bigari', wage:700},
+    {name:'Jakir bigari', role:'Bigari', wage:700},
+    {name:'Mukeshbhai', role:'Worker', wage:0},
+    {name:'Mamti bai', role:'Worker', wage:600},
+    {name:'Jaya bai', role:'Worker', wage:600},
+    {name:'Savita bai', role:'Worker', wage:600},
+    {name:'Sony bai', role:'Worker', wage:600},
+    {name:'Ranjita bai', role:'Worker', wage:600}
+  ];
+
+  async function maybeSeedInitialData(){
+    try{
+      await storage.get('seeded_v1');
+      // key exists -> seeding already happened before (or was skipped intentionally); do nothing
+    }catch(e){
+      // key doesn't exist yet -> first run on this device, seed the starter crew
+      try{
+        if(workers.length===0){
+          workers = INITIAL_WORKERS.map(w=>({id:uid(), name:w.name, role:w.role, wage:w.wage}));
+          await saveWorkers();
+        }
+        if(!siteName){
+          siteName = INITIAL_SITE_NAME;
+          $('#siteNameInput').value = siteName;
+          await saveSettings();
+        }
+        await storage.set('seeded_v1', '1');
+      }catch(e2){ /* seeding is best-effort; ignore failures */ }
+    }
+  }
+
+  async function loadWorkers(){
+    try{
+      const r = await storage.get('workers');
+      workers = r ? JSON.parse(r.value) : [];
+    }catch(e){ workers = []; }
+  }
+  async function saveWorkers(){
+    try{
+      await storage.set('workers', JSON.stringify(workers));
+    }catch(e){ showToast('Could not save workers. Try again.'); }
+  }
+  async function loadSettings(){
+    try{
+      const r = await storage.get('settings');
+      const s = r ? JSON.parse(r.value) : {};
+      siteName = s.siteName || "";
+    }catch(e){ siteName = ""; }
+    $('#siteNameInput').value = siteName;
+  }
+  async function saveSettings(){
+    try{
+      await storage.set('settings', JSON.stringify({siteName}));
+    }catch(e){}
+  }
+  async function loadRecord(dateStr){
+    try{
+      const r = await storage.get('attendance:'+dateStr);
+      return r ? JSON.parse(r.value) : {};
+    }catch(e){ return {}; }
+  }
+  async function saveRecord(dateStr, record){
+    try{
+      await storage.set('attendance:'+dateStr, JSON.stringify(record));
+      return true;
+    }catch(e){ showToast('Could not save log. Try again.'); return false; }
+  }
+  async function listAttendanceDates(){
+    try{
+      const r = await storage.list('attendance:');
+      if(!r || !r.keys) return [];
+      return r.keys.map(k=>k.replace('attendance:','')).sort((a,b)=>b.localeCompare(a));
+    }catch(e){ return []; }
+  }
+
+  // ---------- CALC ----------
+  function baseWage(worker, status){
+    if(!worker) return 0;
+    if(status==='present') return Number(worker.wage)||0;
+    if(status==='half') return (Number(worker.wage)||0)/2;
+    return 0;
+  }
+  function rowTotal(worker, rec){
+    const status = rec && rec.status ? rec.status : 'unmarked';
+    const extra = rec ? (Number(rec.extraWage)||0) : 0;
+    const advance = rec ? (Number(rec.advance)||0) : 0;
+    return baseWage(worker, status) + extra + advance;
+  }
+  function dayTotals(recordForDate){
+    let grand = 0, present = 0, advances = 0;
+    workers.forEach(w=>{
+      const rec = recordForDate[w.id];
+      grand += rowTotal(w, rec);
+      advances += rec ? (Number(rec.advance)||0) : 0;
+      if(rec && (rec.status==='present' || rec.status==='half')) present++;
+    });
+    return {grand, present, advances};
+  }
+
+  async function computeRangeTally(startDate, endDate){
+    const allDates = await listAttendanceDates();
+    const inRange = allDates.filter(d => d>=startDate && d<=endDate);
+    const perWorker = {};
+    workers.forEach(w=>{ perWorker[w.id] = {present:0, half:0, absent:0, base:0, extra:0, advance:0, net:0}; });
+    for(const d of inRange){
+      const rec = await loadRecord(d);
+      workers.forEach(w=>{
+        const r = rec[w.id];
+        const status = r && r.status ? r.status : 'unmarked';
+        const p = perWorker[w.id];
+        if(status==='present') p.present++;
+        else if(status==='half') p.half++;
+        else p.absent++;
+        const base = baseWage(w, status);
+        const extra = r ? (Number(r.extraWage)||0) : 0;
+        const advance = r ? (Number(r.advance)||0) : 0;
+        p.base += base;
+        p.extra += extra;
+        p.advance += advance;
+        p.net += base + extra - advance;
+      });
+    }
+    return {perWorker, daysLogged: inRange.length};
+  }
+
+  // ---------- RENDER: LOG ----------
+  function renderLog(){
+    const el = $('#view-log');
+    if(workers.length===0){
+      el.innerHTML = `
+        <div class="card">
+          <div class="log-toolbar">
+            <div class="date-control">
+              <label>Date</label>
+              <button class="date-nav-btn" id="datePrev">‹</button>
+              <input type="date" id="dateInput" value="${currentDate}" max="${todayStr()}">
+              <button class="date-nav-btn" id="dateNext">›</button>
+            </div>
+          </div>
+          <div class="empty-state">
+            <span class="big">No workers yet</span>
+            Add your crew in the Workers tab before logging attendance.
+          </div>
+        </div>`;
+      $('#dateInput').addEventListener('change', onDateChange);
+      $('#datePrev').addEventListener('click', ()=>shiftDate(-1));
+      $('#dateNext').addEventListener('click', ()=>shiftDate(1));
+      return;
+    }
+
+    const totals = dayTotals(currentRecord);
+
+    let rowsHtml = workers.map(w=>{
+      const rec = currentRecord[w.id] || {status:'unmarked', otHours:'', extraWage:'', advance:'', note:''};
+      const status = rec.status || 'unmarked';
+      const total = rowTotal(w, rec);
+      return `
+        <div class="worker-row" data-worker="${w.id}">
+          <div>
+            <span class="name">${escapeHtml(w.name)}</span>
+            <span class="role">${escapeHtml(w.role||'Worker')} · ${fmtMoney(w.wage)}/day</span>
+          </div>
+          <div class="status-group">
+            <button class="status-btn present ${status==='present'?'active':''}" data-status="present">Present</button>
+            <button class="status-btn half ${status==='half'?'active':''}" data-status="half">Half Day</button>
+            <button class="status-btn absent ${status==='absent'?'active':''}" data-status="absent">Absent</button>
+          </div>
+          <div class="field-mini">
+            <label>OT Hours</label>
+            <input type="number" min="0" step="0.5" inputmode="decimal" class="ot-input" value="${rec.otHours||''}" placeholder="0">
+          </div>
+          <div class="field-mini">
+            <label>Extra Wage</label>
+            <input type="number" min="0" step="1" inputmode="numeric" class="extra-input" value="${rec.extraWage||''}" placeholder="0">
+          </div>
+          <div class="field-mini">
+            <label>Advance</label>
+            <input type="number" min="0" step="1" inputmode="numeric" class="advance-input" value="${rec.advance||''}" placeholder="0">
+          </div>
+          <div class="row-total">
+            <span class="lbl">Today's Payout</span>
+            ${fmtMoney(total)}
+          </div>
+        </div>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="log-toolbar">
+          <div class="date-control">
+            <label>Date</label>
+            <button class="date-nav-btn" id="datePrev">‹</button>
+            <input type="date" id="dateInput" value="${currentDate}" max="${todayStr()}">
+            <button class="date-nav-btn" id="dateNext">›</button>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card present-stat">
+            <div class="stat-label">On Site</div>
+            <div class="stat-value">${totals.present}/${workers.length}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${weekday(currentDate)}</div>
+            <div class="stat-value" style="font-size:14px;">${fmtDateLong(currentDate)}</div>
+          </div>
+          <div class="stat-card advance-stat">
+            <div class="stat-label">Advances Today</div>
+            <div class="stat-value">${fmtMoney(totals.advances)}</div>
+          </div>
+        </div>
+        <div id="rowsContainer">${rowsHtml}</div>
+        <div class="log-footer">
+          <div>
+            <span class="grand-total">Today's Total Payout<b id="grandTotalVal">${fmtMoney(totals.grand)}</b></span>
+          </div>
+          <div class="btn-group">
+            <button class="secondary" id="downloadPdfBtn">Download PDF</button>
+            <button class="whatsapp" id="sharePdfBtn">Share to WhatsApp</button>
+            <button class="primary" id="saveLogBtn">Save Log</button>
+          </div>
+        </div>
+      </div>`;
+
+    $('#dateInput').addEventListener('change', onDateChange);
+    $('#datePrev').addEventListener('click', ()=>shiftDate(-1));
+    $('#dateNext').addEventListener('click', ()=>shiftDate(1));
+
+    $all('.status-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const row = btn.closest('.worker-row');
+        const wid = row.dataset.worker;
+        if(!currentRecord[wid]) currentRecord[wid] = {status:'unmarked', otHours:'', extraWage:'', advance:'', note:''};
+        currentRecord[wid].status = btn.dataset.status;
+        dirty = true;
+        renderLog();
+      });
+    });
+    $all('.ot-input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        const row = inp.closest('.worker-row');
+        const wid = row.dataset.worker;
+        if(!currentRecord[wid]) currentRecord[wid] = {status:'unmarked', otHours:'', extraWage:'', advance:'', note:''};
+        currentRecord[wid].otHours = inp.value;
+        dirty = true;
+      });
+    });
+    $all('.extra-input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        const row = inp.closest('.worker-row');
+        const wid = row.dataset.worker;
+        if(!currentRecord[wid]) currentRecord[wid] = {status:'unmarked', otHours:'', extraWage:'', advance:'', note:''};
+        currentRecord[wid].extraWage = inp.value;
+        dirty = true;
+        refreshRowAndFooter(wid);
+      });
+    });
+    $all('.advance-input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        const row = inp.closest('.worker-row');
+        const wid = row.dataset.worker;
+        if(!currentRecord[wid]) currentRecord[wid] = {status:'unmarked', otHours:'', extraWage:'', advance:'', note:''};
+        currentRecord[wid].advance = inp.value;
+        dirty = true;
+        refreshRowAndFooter(wid);
+      });
+    });
+
+    $('#saveLogBtn').addEventListener('click', async ()=>{
+      const ok = await saveRecord(currentDate, currentRecord);
+      if(ok){ dirty=false; showToast('Log saved for '+fmtDateLong(currentDate)); }
+    });
+    $('#downloadPdfBtn').addEventListener('click', async ()=>{
+      if(dirty){ await saveRecord(currentDate, currentRecord); dirty=false; }
+      generatePdf(currentDate, currentRecord);
+    });
+    $('#sharePdfBtn').addEventListener('click', async ()=>{
+      if(dirty){ await saveRecord(currentDate, currentRecord); dirty=false; }
+      sharePdf(currentDate, currentRecord);
+    });
+  }
+
+  function refreshRowAndFooter(wid){
+    const t = dayTotals(currentRecord);
+    $('#grandTotalVal').textContent = fmtMoney(t.grand);
+    const advCard = document.querySelector('.stat-card.advance-stat .stat-value');
+    if(advCard) advCard.textContent = fmtMoney(t.advances);
+    const totalEl = document.querySelector(`.worker-row[data-worker="${wid}"] .row-total`);
+    const w = workers.find(x=>x.id===wid);
+    if(totalEl && w){
+      totalEl.innerHTML = `<span class="lbl">Today's Payout</span>${fmtMoney(rowTotal(w, currentRecord[wid]))}`;
+    }
+  }
+
+  async function onDateChange(e){
+    if(dirty){
+      await saveRecord(currentDate, currentRecord);
+      dirty = false;
+    }
+    currentDate = e.target.value;
+    currentRecord = await loadRecord(currentDate);
+    renderLog();
+  }
+  async function shiftDate(delta){
+    if(dirty){ await saveRecord(currentDate, currentRecord); dirty=false; }
+    const d = new Date(currentDate+"T00:00:00");
+    d.setDate(d.getDate()+delta);
+    const next = d.toISOString().slice(0,10);
+    if(next > todayStr()) return;
+    currentDate = next;
+    currentRecord = await loadRecord(currentDate);
+    renderLog();
+  }
+
+  // ---------- RENDER: WORKERS ----------
+  async function renderWorkers(){
+    const el = $('#view-workers');
+    const editingWorker = editingWorkerId ? workers.find(w=>w.id===editingWorkerId) : null;
+    el.innerHTML = `
+      <div class="card">
+        <h2>${editingWorker ? 'Edit Worker' : 'Add Worker'}</h2>
+        <div class="worker-form">
+          <div class="field"><label>Name</label><input type="text" id="wName" placeholder="Full name" value="${editingWorker ? escapeHtml(editingWorker.name) : ''}"></div>
+          <div class="field"><label>Role</label><input type="text" id="wRole" placeholder="e.g. Mason, Helper" value="${editingWorker ? escapeHtml(editingWorker.role||'') : ''}"></div>
+          <div class="field"><label>Fixed Daily Wage</label><input type="number" min="0" id="wWage" placeholder="₹" value="${editingWorker ? editingWorker.wage : ''}"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="primary" id="addWorkerBtn">${editingWorker ? 'Save Changes' : 'Add'}</button>
+            ${editingWorker ? '<button class="secondary" id="cancelEditBtn">Cancel</button>' : ''}
+          </div>
+        </div>
+        ${editingWorker ? '<div class="edit-note">Wage changes only affect days you save or re-export after this point — days already recorded keep their own totals until you resave them.</div>' : ''}
+      </div>
+      <div class="card">
+        <h2>Crew (${workers.length})</h2>
+        <div id="workerListContainer">
+          ${workers.length===0 ? `<div class="empty-state"><span class="big">No workers added</span>Add your first crew member above.</div>` :
+          workers.map(w=>`
+            <div class="worker-list-row" data-id="${w.id}">
+              <div><strong>${escapeHtml(w.name)}</strong></div>
+              <div>${escapeHtml(w.role||'Worker')}</div>
+              <div class="wage">${fmtMoney(w.wage)}/day</div>
+              <div class="advance-cell">Advances given<span class="advance-total" data-id="${w.id}">…</span></div>
+              <div style="display:flex;gap:8px;">
+                <button class="edit-link" data-id="${w.id}">Edit</button>
+                <button class="remove-link" data-id="${w.id}">Remove</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+
+    $('#addWorkerBtn').addEventListener('click', async ()=>{
+      const name = $('#wName').value.trim();
+      const role = $('#wRole').value.trim();
+      const wage = Number($('#wWage').value);
+      if(!name){ showToast('Enter a worker name'); return; }
+      if(!wage || wage<=0){ showToast('Enter a valid daily wage'); return; }
+
+      if(editingWorkerId){
+        const w = workers.find(x=>x.id===editingWorkerId);
+        if(w){ w.name=name; w.role=role; w.wage=wage; }
+        editingWorkerId = null;
+        await saveWorkers();
+        showToast('Worker updated');
+      } else {
+        workers.push({id:uid(), name, role, wage});
+        await saveWorkers();
+        showToast('Worker added');
+      }
+      renderWorkers();
+    });
+
+    if($('#cancelEditBtn')){
+      $('#cancelEditBtn').addEventListener('click', ()=>{
+        editingWorkerId = null;
+        renderWorkers();
+      });
+    }
+
+    $all('.edit-link').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        editingWorkerId = btn.dataset.id;
+        renderWorkers();
+        $('#wName') && $('#wName').focus();
+      });
+    });
+
+    $all('.remove-link').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id = btn.dataset.id;
+        const w = workers.find(x=>x.id===id);
+        if(!confirm(`Remove ${w.name} from the crew? Past attendance records will be kept.`)) return;
+        workers = workers.filter(x=>x.id!==id);
+        if(editingWorkerId===id) editingWorkerId = null;
+        await saveWorkers();
+        showToast('Worker removed');
+        renderWorkers();
+      });
+    });
+
+    if(workers.length>0){
+      const totals = await computeWorkerAdvanceTotals();
+      $all('.advance-total').forEach(span=>{
+        const id = span.dataset.id;
+        span.textContent = fmtMoney(totals[id]||0);
+      });
+    }
+  }
+
+  async function computeWorkerAdvanceTotals(){
+    const dates = await listAttendanceDates();
+    const totals = {};
+    workers.forEach(w=>totals[w.id]=0);
+    for(const d of dates){
+      const rec = await loadRecord(d);
+      workers.forEach(w=>{
+        const r = rec[w.id];
+        if(r && r.advance) totals[w.id] += Number(r.advance)||0;
+      });
+    }
+    return totals;
+  }
+
+  // ---------- RENDER: HISTORY ----------
+  async function renderHistory(){
+    const el = $('#view-history');
+    el.innerHTML = `<div class="card"><h2>Previous Logs</h2><div id="historyList" class="empty-state">Loading…</div></div>`;
+    const dates = await listAttendanceDates();
+    const container = $('#historyList');
+    if(dates.length===0){
+      container.innerHTML = `<div class="empty-state"><span class="big">No past logs</span>Saved attendance days will show up here.</div>`;
+      container.className = '';
+      container.classList.add('empty-state');
+      return;
+    }
+    container.className = '';
+    let html = '';
+    for(const d of dates){
+      const rec = await loadRecord(d);
+      const t = dayTotals(rec);
+      html += `
+        <div class="history-row" data-date="${d}">
+          <div class="history-date">${fmtDateLong(d)}<span class="weekday">${weekday(d)}</span></div>
+          <div class="history-meta">${t.present}/${workers.length} present</div>
+          <div class="history-total">${fmtMoney(t.grand)}</div>
+          <div class="history-actions">
+            <button data-action="pdf" data-date="${d}">PDF</button>
+            <button data-action="whatsapp" data-date="${d}">WhatsApp</button>
+          </div>
+        </div>`;
+    }
+    container.innerHTML = html;
+
+    $all('.history-row').forEach(row=>{
+      row.addEventListener('click', async (e)=>{
+        if(e.target.closest('button')) return;
+        const d = row.dataset.date;
+        if(dirty){ await saveRecord(currentDate, currentRecord); dirty=false; }
+        currentDate = d;
+        currentRecord = await loadRecord(d);
+        switchTab('log');
+      });
+    });
+    $all('[data-action="pdf"]').forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        e.stopPropagation();
+        const d = btn.dataset.date;
+        const rec = await loadRecord(d);
+        generatePdf(d, rec);
+      });
+    });
+    $all('[data-action="whatsapp"]').forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        e.stopPropagation();
+        const d = btn.dataset.date;
+        const rec = await loadRecord(d);
+        sharePdf(d, rec);
+      });
+    });
+  }
+
+  // ---------- RENDER: REPORTS ----------
+  async function renderReports(){
+    const el = $('#view-reports');
+    if(workers.length===0){
+      el.innerHTML = `<div class="card"><h2>Salary Tally</h2><div class="empty-state"><span class="big">No workers yet</span>Add your crew before running a tally.</div></div>`;
+      return;
+    }
+    if(!reportWeekValue) reportWeekValue = currentISOWeekString();
+    if(!reportMonthValue) reportMonthValue = currentYearMonthString();
+
+    el.innerHTML = `
+      <div class="card">
+        <h2>Salary Tally</h2>
+        <div class="log-toolbar">
+          <div class="status-group" style="max-width:220px;">
+            <button class="status-btn ${reportMode==='weekly'?'active present':''}" id="reportModeWeekly">Weekly</button>
+            <button class="status-btn ${reportMode==='monthly'?'active present':''}" id="reportModeMonthly">Monthly</button>
+          </div>
+          <div class="date-control">
+            ${reportMode==='weekly'
+              ? `<input type="week" id="reportWeekInput" value="${reportWeekValue}">`
+              : `<input type="month" id="reportMonthInput" value="${reportMonthValue}">`}
+          </div>
+        </div>
+        <div id="reportTableWrap" class="empty-state">Crunching the numbers…</div>
+      </div>`;
+
+    $('#reportModeWeekly').addEventListener('click', ()=>{ reportMode='weekly'; renderReports(); });
+    $('#reportModeMonthly').addEventListener('click', ()=>{ reportMode='monthly'; renderReports(); });
+    if($('#reportWeekInput')){
+      $('#reportWeekInput').addEventListener('change', (e)=>{ reportWeekValue = e.target.value; renderReports(); });
+    }
+    if($('#reportMonthInput')){
+      $('#reportMonthInput').addEventListener('change', (e)=>{ reportMonthValue = e.target.value; renderReports(); });
+    }
+
+    const range = reportMode==='weekly' ? getISOWeekRange(reportWeekValue) : getMonthRange(reportMonthValue);
+    const {perWorker, daysLogged} = await computeRangeTally(range.start, range.end);
+
+    let grandNet=0, grandBase=0, grandExtra=0, grandAdvance=0;
+    const rowsHtml = workers.map(w=>{
+      const p = perWorker[w.id];
+      grandNet += p.net; grandBase += p.base; grandExtra += p.extra; grandAdvance += p.advance;
+      return `
+        <div class="history-row" data-static="1">
+          <div class="history-date">${escapeHtml(w.name)}<span class="weekday">${escapeHtml(w.role||'Worker')} · ${p.present} full, ${p.half} half day${p.half===1?'':'s'}</span></div>
+          <div class="history-meta">Wages ${fmtMoney(p.base+p.extra)}</div>
+          <div class="history-meta" style="color:var(--absent);">− ${fmtMoney(p.advance)} advance</div>
+          <div class="history-total">${fmtMoney(p.net)}</div>
+        </div>`;
+    }).join('');
+
+    const wrap = $('#reportTableWrap');
+    wrap.className = '';
+    wrap.innerHTML = `
+      <div class="advance-summary" style="margin-bottom:14px;">${fmtRangeLabel(range.start, range.end)} · ${daysLogged} day${daysLogged===1?'':'s'} logged</div>
+      ${rowsHtml}
+      <div class="log-footer">
+        <div>
+          <span class="grand-total">Total payable<b id="reportGrandTotal">${fmtMoney(grandNet)}</b></span>
+        </div>
+        <div class="btn-group">
+          <button class="secondary" id="reportPdfBtn">Download PDF</button>
+        </div>
+      </div>`;
+
+    $('#reportPdfBtn').addEventListener('click', ()=>{
+      generateSummaryPdf(range, perWorker, {grandNet, grandBase, grandExtra, grandAdvance, daysLogged});
+    });
+  }
+
+
+  function buildPdfDoc(dateStr, record){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(16);
+    doc.setTextColor(79,70,229);
+    doc.text('Attar Construction — Daily Attendance Log', 14, 18);
+
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(107,114,128);
+    const siteLine = siteName ? `Site: ${siteName}` : 'Site: —';
+    doc.text(siteLine, 14, 25);
+    doc.text(`Date: ${fmtDateLong(dateStr)} (${weekday(dateStr)})`, 14, 30);
+
+    const t = dayTotals(record);
+    doc.text(`Present: ${t.present}/${workers.length}   |   Advances given: Rs. ${Math.round(t.advances).toLocaleString('en-IN')}   |   Total Payout: Rs. ${Math.round(t.grand).toLocaleString('en-IN')}`, 14, 35);
+
+    const body = workers.map(w=>{
+      const rec = record[w.id] || {status:'unmarked', otHours:'', extraWage:'', advance:''};
+      const status = rec.status || 'unmarked';
+      const total = rowTotal(w, rec);
+      return [
+        w.name,
+        w.role||'Worker',
+        status.charAt(0).toUpperCase()+status.slice(1),
+        rec.otHours ? String(rec.otHours) : '-',
+        'Rs. '+Math.round(baseWage(w,status)).toLocaleString('en-IN'),
+        rec.extraWage ? 'Rs. '+Math.round(Number(rec.extraWage)).toLocaleString('en-IN') : '-',
+        rec.advance ? '+ Rs. '+Math.round(Number(rec.advance)).toLocaleString('en-IN') : '-',
+        'Rs. '+Math.round(total).toLocaleString('en-IN')
+      ];
+    });
+
+    doc.autoTable({
+      startY: 42,
+      head: [['Name','Role','Status','OT Hrs','Base Wage','Extra Wage','Advance',"Today's Payout"]],
+      body: body,
+      styles:{font:'helvetica', fontSize:9, textColor:[23,25,35]},
+      headStyles:{fillColor:[79,70,229], textColor:[255,255,255]},
+      alternateRowStyles:{fillColor:[247,247,252]},
+      foot:[['','','','','','','Grand Total', 'Rs. '+Math.round(t.grand).toLocaleString('en-IN')]],
+      footStyles:{fillColor:[109,93,252], textColor:[255,255,255], fontStyle:'bold'}
+    });
+
+    doc.setFontSize(8);
+    doc.setTextColor(150,150,150);
+    doc.text('Generated by Attar Construction', 14, doc.internal.pageSize.height-10);
+
+    return doc;
+  }
+
+  function pdfReady(){
+    if(workers.length===0){ showToast('Add workers first'); return false; }
+    if(!window.jspdf || !window.jspdf.jsPDF){
+      showToast('PDF library failed to load — check your internet connection and reload the page.');
+      return false;
+    }
+    const { jsPDF } = window.jspdf;
+    if(typeof jsPDF.API.autoTable !== 'function'){
+      showToast('PDF table plugin failed to load — check your internet connection and reload the page.');
+      return false;
+    }
+    return true;
+  }
+
+  function generatePdf(dateStr, record){
+    if(!pdfReady()) return;
+    const doc = buildPdfDoc(dateStr, record);
+    const filename = `attendance-${dateStr}.pdf`;
+    try{
+      doc.save(filename);
+    }catch(err){
+      try{
+        const blobUrl = doc.output('bloburl');
+        const opened = window.open(blobUrl, '_blank');
+        if(!opened){
+          showToast('Download blocked. Open this file in a browser tab (not the in-chat preview) and try again.');
+        }
+      }catch(err2){
+        showToast('Download blocked. Open this file in a browser tab (not the in-chat preview) and try again.');
+      }
+    }
+  }
+
+  function generateSummaryPdf(range, perWorker, totals){
+    if(!pdfReady()) return;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(16);
+    doc.setTextColor(79,70,229);
+    const label = reportMode==='weekly' ? 'Weekly Salary Tally' : 'Monthly Salary Tally';
+    doc.text(`Attar Construction — ${label}`, 14, 18);
+
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(107,114,128);
+    const siteLine = siteName ? `Site: ${siteName}` : 'Site: —';
+    doc.text(siteLine, 14, 25);
+    doc.text(`Period: ${fmtRangeLabel(range.start, range.end)}  (${totals.daysLogged} day${totals.daysLogged===1?'':'s'} logged)`, 14, 30);
+    doc.text(`Total Wages: Rs. ${Math.round(totals.grandBase+totals.grandExtra).toLocaleString('en-IN')}   |   Total Advances (deducted): Rs. ${Math.round(totals.grandAdvance).toLocaleString('en-IN')}   |   Net Payable: Rs. ${Math.round(totals.grandNet).toLocaleString('en-IN')}`, 14, 35);
+
+    const body = workers.map(w=>{
+      const p = perWorker[w.id];
+      return [
+        w.name,
+        w.role||'Worker',
+        `${p.present} full, ${p.half} half`,
+        'Rs. '+Math.round(p.base).toLocaleString('en-IN'),
+        p.extra ? 'Rs. '+Math.round(p.extra).toLocaleString('en-IN') : '-',
+        p.advance ? '- Rs. '+Math.round(p.advance).toLocaleString('en-IN') : '-',
+        'Rs. '+Math.round(p.net).toLocaleString('en-IN')
+      ];
+    });
+
+    doc.autoTable({
+      startY: 42,
+      head: [['Name','Role','Days','Base Wage','Extra Wage','Advance','Net Payable']],
+      body: body,
+      styles:{font:'helvetica', fontSize:9, textColor:[23,25,35]},
+      headStyles:{fillColor:[79,70,229], textColor:[255,255,255]},
+      alternateRowStyles:{fillColor:[247,247,252]},
+      foot:[['','','','','','Grand Total', 'Rs. '+Math.round(totals.grandNet).toLocaleString('en-IN')]],
+      footStyles:{fillColor:[109,93,252], textColor:[255,255,255], fontStyle:'bold'}
+    });
+
+    doc.setFontSize(8);
+    doc.setTextColor(150,150,150);
+    doc.text('Generated by Attar Construction', 14, doc.internal.pageSize.height-10);
+
+    const filename = `salary-tally-${range.start}-to-${range.end}.pdf`;
+    try{
+      doc.save(filename);
+    }catch(err){
+      try{
+        const blobUrl = doc.output('bloburl');
+        const opened = window.open(blobUrl, '_blank');
+        if(!opened){
+          showToast('Download blocked. Open this file in a browser tab (not the in-chat preview) and try again.');
+        }
+      }catch(err2){
+        showToast('Download blocked. Open this file in a browser tab (not the in-chat preview) and try again.');
+      }
+    }
+  }
+
+  function whatsappSummaryText(dateStr, record){
+    const t = dayTotals(record);
+    const site = siteName ? siteName : 'Site';
+    let lines = [
+      `*${site} — Attendance ${fmtDateLong(dateStr)}*`,
+      `${weekday(dateStr)} | Present: ${t.present}/${workers.length}`,
+      t.advances ? `Advances given: ${fmtMoney(t.advances)}` : null,
+      `Total Payout: ${fmtMoney(t.grand)}`,
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+
+  async function sharePdf(dateStr, record){
+    if(!pdfReady()) return;
+    const doc = buildPdfDoc(dateStr, record);
+    const filename = `attendance-${dateStr}.pdf`;
+    const summary = whatsappSummaryText(dateStr, record);
+
+    try{
+      const blob = doc.output('blob');
+      const file = new File([blob], filename, {type:'application/pdf'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({
+          files:[file],
+          title:'Attar Construction Attendance',
+          text: summary
+        });
+        return;
+      }
+    }catch(err){
+      if(err && err.name === 'AbortError') return;
+    }
+
+    generatePdf(dateStr, record);
+    showToast('PDF downloading — attach it in WhatsApp after it opens.');
+    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(summary + '\n\n(PDF downloaded — attach it to this chat)');
+    window.open(waUrl, '_blank');
+  }
+
+  function escapeHtml(s){
+    return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // ---------- TABS ----------
+  function switchTab(tab){
+    $all('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+    $('#view-log').style.display = tab==='log' ? '' : 'none';
+    $('#view-workers').style.display = tab==='workers' ? '' : 'none';
+    $('#view-history').style.display = tab==='history' ? '' : 'none';
+    $('#view-reports').style.display = tab==='reports' ? '' : 'none';
+    if(tab!=='workers') editingWorkerId = null;
+    if(tab==='log') renderLog();
+    if(tab==='workers') renderWorkers();
+    if(tab==='history') renderHistory();
+    if(tab==='reports') renderReports();
+  }
+  $all('nav.tabs button').forEach(b=>{
+    b.addEventListener('click', ()=>switchTab(b.dataset.tab));
+  });
+
+  $('#siteNameInput').addEventListener('change', (e)=>{
+    siteName = e.target.value.trim();
+    saveSettings();
+  });
+
+  // ---------- INIT ----------
+  (async function init(){
+    await loadSettings();
+    await loadWorkers();
+    await maybeSeedInitialData();
+    currentRecord = await loadRecord(currentDate);
+    renderLog();
+  })();
+
+  window.addEventListener('beforeunload', (e)=>{
+    if(dirty){
+      saveRecord(currentDate, currentRecord);
+    }
+  });
+})();
+</script>
+</body>
+</html>
